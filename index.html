@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      // Someone who arrives without https goes to the secure address. The server only answers there.
+      if (location.protocol === 'http:' && location.hostname.endsWith('hosseinkarami.com')) location.replace('https:' + location.href.slice(5));
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Museum for Sale</title>
+    <meta name="description" content="Walk through 4.5 billion years. Everything in this museum is for sale." />
+    <meta name="theme-color" content="#2b1c12" />
+    <link rel="canonical" href="https://experiments.hosseinkarami.com/museum-for-sale/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Everything in this museum is for sale" />
+    <meta property="og:description" content="Walk through 4.5 billion years, from a meteorite to a Game Boy. Every exhibit is a real thing you can buy." />
+    <meta property="og:url" content="https://experiments.hosseinkarami.com/museum-for-sale/" />
+    <meta property="og:image" content="https://experiments.hosseinkarami.com/museum-for-sale/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%238a2a20' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2327408f' d='M5 6h22v26H5z'/%3E%3Cpath fill='%23d06a2c' d='M10 12h12v20H10z'/%3E%3Cpath fill='%23f3c22f' d='M14 18h4v14h-4z'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="stage"><canvas id="view" aria-hidden="true"></canvas></div>
+
+    <header>
+      <a id="home" href="#entrance">Museum for Sale</a>
+      <nav id="plan" aria-label="Floor plan"></nav>
+      <button id="about-open" type="button">About</button>
+    </header>
+
+    <p id="counter" aria-hidden="true"><span id="number"></span><span id="unit"></span></p>
+
+    <main id="rooms">
+      <section id="entrance" data-room="-1">
+        <div class="welcome">
+          <h1>Everything in this museum is for sale</h1>
+          <p>14 rooms, 4.5 billion years, real things from real shops. Scroll to walk in.</p>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About this museum</h2>
+      <p>Every exhibit is a real product from an independent shop, found with Shopify's Catalog. Prices update every 10 minutes. When a piece sells, the next one takes its place.</p>
+      <p>We may earn a commission if you buy something here. Pieces that pay one are marked “promoted”.</p>
+      <p>Dates and origins come from the sellers, and this museum can't check them. Ask the shop before you buy something rare. Most pieces are much smaller than they look here.</p>
+      <p>In the last room, the magazine or postcard is as old as you are. The other things first came out in your year, and shops often sell a newer edition.</p>
+      <p>An independent project by <a href="https://hosseinkarami.com">Hossein Karami</a>. See <a href="https://experiments.hosseinkarami.com">more experiments</a>.</p>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+/museum-for-sale/*
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=31536000
+  Referrer-Policy: strict-origin-when-cross-origin
+/museum-for-sale/assets/*
+  Cache-Control: public, max-age=31536000, immutable

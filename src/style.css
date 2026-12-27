@@ -1,0 +1,117 @@
+:root {
+  --ink: #15110d;
+  --card: #fffdf9;
+  --edge: clamp(14px, 2.2vw, 32px);
+  font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ink);
+  background: #2b1c12;
+}
+* { box-sizing: border-box; }
+html { scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: none; }
+html::-webkit-scrollbar { display: none; }
+body { margin: 0; }
+h1, h2, p, ol { margin: 0; padding: 0; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+
+#stage { position: fixed; inset: 0 0 auto; height: 100lvh; }
+#view { display: block; width: 100%; height: 100%; }
+
+/* The page scrolls through invisible sections. The camera follows. */
+#rooms { position: relative; }
+#rooms section { height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; }
+
+/* Everything written is printed on card, like the labels in a real museum. */
+header { position: fixed; z-index: 3; inset: var(--edge) var(--edge) auto; display: flex; align-items: stretch; gap: 8px; pointer-events: none; }
+header > * { pointer-events: auto; background: var(--card); border: 0; box-shadow: 0 2px 10px rgb(0 0 0 / 0.22); height: 36px; }
+#home, #about-open { display: grid; place-items: center; padding: 0 14px; font-size: 14px; font-weight: 650; text-decoration: none; cursor: pointer; white-space: nowrap; }
+#plan { display: flex; align-items: center; gap: 0; margin-left: auto; padding: 0 9px; }
+#plan button { width: 20px; height: 36px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+#plan button::before { content: ''; width: 14px; height: 14px; background: var(--wall); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18); transition: transform 0.25s; }
+#plan button:hover::before { transform: scale(1.25); }
+#plan button[aria-current]::before { transform: scale(1.2); box-shadow: 0 0 0 1.5px var(--card), 0 0 0 3px var(--ink); }
+
+.label { position: fixed; z-index: 2; width: min(340px, calc(100vw - var(--edge) * 2)); padding: 20px 22px 22px; background: var(--card); box-shadow: 0 1px 0 #d9d2c6, 0 14px 34px rgb(0 0 0 / 0.3); visibility: hidden; opacity: 0; transform: translateY(14px); transition: opacity 0.25s, transform 0.35s, visibility 0s 0.35s; }
+[data-active] > .label { visibility: visible; opacity: 1; transform: none; transition: opacity 0.45s 0.12s, transform 0.6s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s; }
+.exhibit-right { left: calc(var(--edge) + 3vw); bottom: 27vh; }
+.exhibit-left { right: calc(var(--edge) + 3vw); bottom: 27vh; }
+.label h2 { font-size: 25px; line-height: 1.1; font-weight: 720; letter-spacing: -0.01em; }
+.label .age { margin-top: 5px; font-size: 15px; font-weight: 560; }
+.label .text { margin-top: 12px; font-size: 15px; line-height: 1.48; text-wrap: pretty; }
+.offer { margin-top: 16px; font-size: 14px; line-height: 1.35; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.buy, .year button { display: inline-grid; place-items: center; min-height: 44px; padding: 0 18px; border: 0; background: var(--ink); color: #fff; font-size: 15px; font-weight: 650; text-decoration: none; cursor: pointer; }
+.buy:hover, .year button:hover { background: #3a2f25; }
+.store { flex: 1 1 100px; }
+.paid { margin-top: 10px; font-size: 13px; line-height: 1.35; }
+.paid:empty { display: none; }
+.source { margin-top: 12px; font-size: 13px; color: #5d554a; }
+.paid:not(:empty) + .source { margin-top: 4px; }
+
+#counter { position: fixed; z-index: 1; left: calc(var(--edge) + 3vw); bottom: calc(var(--edge) - 4px); display: flex; align-items: baseline; gap: 0.16em; color: #fff; font-size: clamp(56px, 9.6vw, 168px); line-height: 0.8; pointer-events: none; transition: opacity 0.5s; text-shadow: 0 2px 26px rgb(20 10 4 / 0.55); }
+#number { font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.025em; }
+#unit { font-size: 0.24em; font-weight: 600; font-stretch: 100%; }
+[data-place='hall'] #counter, html:not([data-place]) #counter { opacity: 0; }
+
+.welcome { position: fixed; z-index: 2; left: calc(var(--edge) + 3vw); bottom: calc(var(--edge) + 1vh); right: var(--edge); color: #fff; opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0s 0.4s; text-shadow: 0 2px 26px rgb(20 10 4 / 0.6); }
+[data-active] > .welcome { opacity: 1; visibility: visible; transition: opacity 0.6s; }
+.welcome h1 { font-size: clamp(44px, 7.6vw, 128px); line-height: 0.9; font-weight: 800; font-stretch: 75%; letter-spacing: -0.02em; max-width: 11em; text-wrap: balance; }
+.welcome p { margin-top: 20px; font-size: clamp(16px, 1.5vw, 21px); font-weight: 520; line-height: 1.35; max-width: 34em; }
+
+.year { left: 50%; margin-left: calc(min(560px, 100vw - var(--edge) * 2) / -2); width: min(560px, calc(100vw - var(--edge) * 2)); bottom: calc(var(--edge) + 1vh); }
+.year label { display: block; font-size: 25px; font-weight: 720; letter-spacing: -0.01em; }
+.year .row { display: flex; gap: 8px; margin-top: 12px; }
+.year input { flex: 1; min-width: 0; height: 48px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 0; background: #fff; font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.year input::placeholder { color: #8b8378; }
+.year button { min-height: 48px; }
+#year-note { margin-top: 12px; font-size: 15px; line-height: 1.4; }
+#year-paid { margin-top: 2px; }
+#year-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+#year-list:not(:empty) { margin-top: 12px; }
+#year-list li { font-size: 13px; line-height: 1.35; }
+#year-list a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-weight: 640; }
+#year-list span { display: block; margin-top: 3px; }
+#year-list .said { font-weight: 560; }
+/* In the last room the number waits for a year, then stands under the first frame. */
+[data-place='last']:not([data-born]) #counter { opacity: 0; }
+[data-place='last'] #counter { flex-direction: column; gap: 0.12em; font-size: clamp(56px, 8.4vw, 140px); }
+
+dialog { width: min(480px, calc(100vw - 32px)); padding: 26px 28px 28px; border: 0; background: var(--card); color: var(--ink); box-shadow: 0 24px 70px rgb(0 0 0 / 0.45); }
+dialog::backdrop { background: rgb(20 12 6 / 0.55); }
+dialog h2 { font-size: 25px; font-weight: 720; }
+dialog p { margin-top: 12px; font-size: 15px; line-height: 1.5; }
+dialog button { margin-top: 18px; min-height: 44px; padding: 0 20px; border: 0; background: var(--ink); color: #fff; font-weight: 650; cursor: pointer; }
+
+@media (max-width: 900px) {
+  #plan button { width: 15px; }
+  #plan button::before { width: 10px; height: 10px; }
+}
+@media (max-aspect-ratio: 9/10) {
+  header { flex-wrap: wrap; }
+  #about-open { margin-left: auto; }
+  #plan { order: 3; margin: 0; width: 100%; justify-content: space-between; }
+  .label, .label.exhibit-left, .label.exhibit-right { left: var(--edge); right: var(--edge); width: auto; bottom: var(--edge); padding: 16px 18px 18px; }
+  .label h2 { font-size: 22px; }
+  .label .text { margin-top: 8px; font-size: 14.5px; line-height: 1.42; }
+  .offer { margin-top: 12px; }
+  .year { margin-left: 0; }
+  /* The third frame hangs right above this card. */
+  .year .row, #year-note, #year-list:not(:empty) { margin-top: 8px; }
+  #year-list .from { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  #counter { left: var(--edge); bottom: auto; top: calc(var(--edge) + 104px); font-size: 17.6vw; flex-direction: column; gap: 0.1em; }
+  #unit { font-size: 0.27em; margin-left: 0.12em; }
+  [data-place='last'] #counter { top: calc(var(--edge) + 104px); font-size: 17.6vw; }
+  .welcome { left: var(--edge); }
+  .welcome h1 { font-size: 15.4vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+}
+
+/* Without 3D the labels are the museum. */
+.flat { scroll-snap-type: none; }
+.flat #stage, .flat #counter, .flat #plan { display: none; }
+.flat #rooms { padding: 90px 16px 40px; display: grid; gap: 20px; justify-content: center; }
+.flat #rooms section { height: auto; }
+.flat .label, .flat .welcome { position: static; visibility: visible; opacity: 1; transform: none; margin: 0; }
+.flat .label img { width: 100%; height: 260px; object-fit: contain; }
